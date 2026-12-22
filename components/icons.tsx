@@ -152,3 +152,12 @@ export function TrashIcon(props: IconProps) {
     </svg>
   );
 }
+
+export function SendIcon(props: IconProps) {
+  return (
+    <svg {...base(props)}>
+      <path d="m4 11.5 16-7-7 16-2-7-7-2Z" />
+      <path d="m11 13.5 4.5-4.5" />
+    </svg>
+  );
+}
