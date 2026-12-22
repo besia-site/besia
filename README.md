@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Site de démonstration — « Hermes en action »
 
-## Getting Started
+Site vitrine de démonstration montrant ce qu'un assistant IA orchestré peut construire :
+landing, agenda synchronisé Google Calendar, chatbot, catalogue d'assets 3D et mini-jeu.
 
-First, run the development server:
+> ⚠️ Site de démonstration — certaines données sont simulées (mode démo automatique).
+
+## Lancer en local
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# → http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Build de production :
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build
+npm start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Déployer sur Vercel
 
-## Learn More
+1. Pousser le repo sur GitHub/GitLab.
+2. « Import Project » sur [vercel.com/new](https://vercel.com/new).
+3. Ajouter les variables d'environnement ci-dessous (si besoin) → Deploy.
 
-To learn more about Next.js, take a look at the following resources:
+Aucune configuration n'est requise pour que le site fonctionne : chaque intégration
+bascule automatiquement en **mode démo** si ses variables d'environnement sont absentes.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Variables d'environnement
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Variable | Rôle | Sans elle |
+|---|---|---|
+| `GOOGLE_CLIENT_ID` | OAuth Google Calendar (Module 2) | Mode démo : événements fictifs |
+| `GOOGLE_CLIENT_SECRET` | OAuth Google Calendar (Module 2) | Mode démo : événements fictifs |
+| `GOOGLE_REDIRECT_URI` | Optionnel — déduit de la requête sinon | — |
+| `GOOGLE_CALENDAR_ID` | Optionnel — `primary` par défaut | — |
 
-## Deploy on Vercel
+Copier `.env.example` vers `.env.local` et remplir les clés. **Ne jamais committer `.env.local`.**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Activer la synchro Google Calendar (OAuth 2.0)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Créer un projet sur [console.cloud.google.com](https://console.cloud.google.com).
+2. Activer l'**Google Calendar API** (APIs & Services → Library → Google Calendar API → Enable).
+3. Configurer l'écran de consentement OAuth (APIs & Services → OAuth consent screen) :
+   - type **External**, nom de l'app, e-mail d'assistance ;
+   - ajouter le scope `https://www.googleapis.com/auth/calendar.events.readonly`.
+4. Créer des identifiants (APIs & Services → Credentials → Create credentials →
+   **OAuth client ID** → type **Web application**) :
+   - **Authorized JavaScript origins** : `http://localhost:3000` (dev) et votre domaine de prod ;
+   - **Authorized redirect URIs** : `http://localhost:3000/api/auth/google/callback`
+     et `https://votre-domaine/api/auth/google/callback`.
+5. Reporter `client_id` et `client_secret` dans `.env.local` (ou dans les variables
+   d'environnement Vercel).
+6. Redémarrer le serveur, puis cliquer « Connecter mon Google Agenda » sur `/agenda`.
+
+> ⚠️ Démo : le refresh token est stocké dans un cookie httpOnly (30 jours), suffisant
+> pour une session unique. En production, brancher une vraie session utilisateur
+> (stockage serveur par utilisateur, chiffrement des tokens).
+
+## Structure
+
+- `lib/design-tokens.ts` — design system unique (couleurs, typo, rayons) ; aucune couleur en dur ailleurs.
+- `components/` — composants partagés (Header, Footer, Button, Card, Badge, Modal, Input, DemoBanner).
+- `app/agenda/` + `lib/google-calendar.ts` — Module 2 : agenda + intégration Google Calendar.
+- `lib/demo-events.ts` — jeu de données de démonstration de l'agenda (généré autour du mois en cours).
