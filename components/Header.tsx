@@ -32,7 +32,7 @@ export function Header() {
           <span className="flex h-8 w-8 items-center justify-center rounded-button bg-accent/15 text-accent-hover">
             <SparkIcon className="h-5 w-5" />
           </span>
-          Nova Studio
+          BesIA
         </Link>
 
         {/* Navigation desktop */}

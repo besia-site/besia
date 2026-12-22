@@ -20,7 +20,7 @@ export function Footer() {
         <div>
           <p className="flex items-center gap-2 font-display text-base font-semibold">
             <SparkIcon className="h-5 w-5 text-accent-hover" />
-            Nova Studio
+            BesIA
           </p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
             Site de démonstration : sites web, intégrations d&apos;API, assistants IA,
@@ -52,7 +52,7 @@ export function Footer() {
 
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-4 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p>© {COPYRIGHT_YEAR} Nova Studio — Site de démonstration.</p>
+          <p>© {COPYRIGHT_YEAR} BesIA — Site de démonstration.</p>
           <p>Construit avec Next.js, TypeScript et Tailwind CSS.</p>
         </div>
       </div>

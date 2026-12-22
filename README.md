@@ -80,7 +80,7 @@ streaming simulé). Pour le brancher sur un vrai modèle :
   vrai paiement, remplacer le corps de `confirmOrder` dans
   `components/catalog/CheckoutModal.tsx`.
 - **Jeu** (`/jeu`) : `components/game/DodgeGame.tsx`, canvas autonome.
-  Meilleur score et top 5 stockés en localStorage (clé `nova-dodge-top5`).
+  Meilleur score et top 5 stockés en localStorage (clé `bes-dodge-top5`).
 
 ## Structure
 
@@ -90,7 +90,7 @@ streaming simulé). Pour le brancher sur un vrai modèle :
 - `lib/demo-events.ts` — jeu de données de démonstration de l'agenda (généré autour du mois en cours).
 - `app/chatbot/` + `components/chat/` + `app/api/chat/` — Module 3 : chatbot (widget flottant + page).
 - `app/catalogue/` + `components/catalog/` + `lib/catalog.ts` + `lib/useCart.ts` — Module 4 : boutique d'assets 3D.
-- `app/jeu/` + `components/game/DodgeGame.tsx` — Module 5 : mini-jeu Nova Dodge.
+- `app/jeu/` + `components/game/DodgeGame.tsx` — Module 5 : mini-jeu Bes Dodge.
 
 ## Checklist de livraison
 

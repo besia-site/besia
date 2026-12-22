@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
- * Mini-jeu « Nova Dodge » (Module 5) — endless dodge game autonome.
+ * Mini-jeu « Bes Dodge » (Module 5) — endless dodge game autonome.
  *
  * - Boucle complète : titre → jeu → game over → reboot.
  * - Contrôles : ← → / Espace au clavier, glisser/tap au tactile.
@@ -396,7 +396,7 @@ export function DodgeGame() {
         onPointerMove={onPointerMove}
         onPointerUp={() => (stateRef.current.pointerActive = false)}
         onPointerCancel={() => (stateRef.current.pointerActive = false)}
-        aria-label="Nova Dodge — mini-jeu d'esquive"
+        aria-label="Bes Dodge — mini-jeu d'esquive"
         role="img"
       />
 
@@ -411,7 +411,7 @@ export function DodgeGame() {
       {phase === "title" ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 rounded-2xl bg-black/60 px-6 text-center backdrop-blur-[2px]">
           <h2 className="font-display text-4xl font-bold tracking-tight text-white">
-            Nova<span className="text-accent">Dodge</span>
+            Bes<span className="text-accent">Dodge</span>
           </h2>
           <p className="max-w-xs text-sm text-white/70">
             Esquivez les blocs néon le plus longtemps possible. La vitesse augmente sans cesse.

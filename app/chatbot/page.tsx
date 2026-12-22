@@ -22,12 +22,12 @@ export default function ChatbotPage() {
         <header className="space-y-3">
           <Badge variant="accent">Chatbot — démo live</Badge>
           <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Discutez avec Nova
+            Discutez avec Bes
           </h1>
           <p className="max-w-2xl text-muted">
             L&apos;historique de cette page est le même que celui du widget flottant
             (en bas à droite) : vos échanges sont continus d&apos;une page à l&apos;autre.
-            Avec une clé API configurée, Nova interroge un vrai LLM en streaming ;
+            Avec une clé API configurée, Bes interroge un vrai LLM en streaming ;
             sans clé, elle répond avec des réponses pré-écrites sur le site.
           </p>
         </header>

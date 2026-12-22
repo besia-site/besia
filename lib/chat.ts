@@ -30,7 +30,7 @@ export function chatMode(): ChatMode {
  * System prompt — positionnement réel : création de sites, automatisations,
  * assets 3D, jeux web. Le bot reste honnête sur son statut de démo.
  */
-export const CHAT_SYSTEM_PROMPT = `Tu es « Nova », l'assistant de démonstration du site Nova Studio.
+export const CHAT_SYSTEM_PROMPT = `Tu es « Bes », l'assistant de démonstration du site BesIA.
 
 Tu peux :
 - répondre aux questions sur ce site et ses démos (agenda Google Calendar, chatbot, catalogue d'assets 3D, mini-jeu) ;
@@ -47,12 +47,12 @@ const demoAnswers: { keywords: string[]; answer: string }[] = [
   {
     keywords: ["bonjour", "salut", "hello", "bonsoir", "coucou"],
     answer:
-      "Bonjour ! 👋 Je suis Nova, l'assistant de ce site de démonstration. Posez-moi une question sur le site, les services proposés, ou discutez simplement — je suis là pour ça.",
+      "Bonjour ! 👋 Je suis Bes, l'assistant de ce site de démonstration. Posez-moi une question sur le site, les services proposés, ou discutez simplement — je suis là pour ça.",
   },
   {
-    keywords: ["qui", "présente", "tu es", "nova"],
+    keywords: ["qui", "présente", "tu es", "bes"],
     answer:
-      "Je suis Nova, l'assistant de démonstration de Nova Studio. Ce site lui-même est une démo : il montre ce qu'un assistant IA orchestré (Hermes) peut construire — sites web, intégrations d'API, chatbot, catalogue 3D et mini-jeu.",
+      "Je suis Bes, l'assistant de démonstration de BesIA. Ce site lui-même est une démo : il montre ce qu'un assistant IA orchestré (Hermes) peut construire — sites web, intégrations d'API, chatbot, catalogue 3D et mini-jeu.",
   },
   {
     keywords: ["service", "prestation", "propose", "faire", "offre"],

@@ -154,7 +154,7 @@ export function ChatPanel({ variant = "widget", onClose }: Props) {
           <ChatIcon className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate text-sm font-semibold text-foreground">Nova — assistant de démo</p>
+          <p className="truncate text-sm font-semibold text-foreground">Bes — assistant de démo</p>
           <p className="text-xs text-muted">
             {streaming ? "Réflexion en cours…" : "En ligne — posez votre question"}
           </p>
@@ -191,7 +191,7 @@ export function ChatPanel({ variant = "widget", onClose }: Props) {
           <div className="flex h-full flex-col items-center justify-center gap-2 text-center">
             <Badge variant="accent">Mode démo ou réel selon votre clé API</Badge>
             <p className="max-w-[26ch] text-sm text-muted">
-              Bonjour ! Je suis Nova. Questions sur le site, les services, ou simple discussion.
+              Bonjour ! Je suis Bes. Questions sur le site, les services, ou simple discussion.
             </p>
           </div>
         )}
@@ -211,7 +211,7 @@ export function ChatPanel({ variant = "widget", onClose }: Props) {
               }
             >
               {message.pending ? (
-                <span className="inline-flex gap-1 py-0.5" aria-label="Nova rédige sa réponse">
+                <span className="inline-flex gap-1 py-0.5" aria-label="Bes rédige sa réponse">
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted" />
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted [animation-delay:150ms]" />
                   <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted [animation-delay:300ms]" />

@@ -4,7 +4,7 @@ import { DodgeGame } from "@/components/game/DodgeGame";
 export const metadata: Metadata = {
   title: "Mini-jeu",
   description:
-    "Nova Dodge : mini-jeu d'esquive jouable au clavier et au tactile, créé comme démonstration de développement de jeux web.",
+    "Bes Dodge : mini-jeu d'esquive jouable au clavier et au tactile, créé comme démonstration de développement de jeux web.",
 };
 
 /**
@@ -15,7 +15,7 @@ export default function JeuPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
       <div className="text-center">
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">Nova Dodge</h1>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Bes Dodge</h1>
         <p className="mx-auto mt-2 max-w-xl text-muted">
           Un endless dodge game écrit sur mesure : canvas, boucle rAF à delta-time, particules,
           sons de néon… jouable au clavier comme au doigt.
@@ -33,7 +33,7 @@ export default function JeuPage() {
           {/* Bandeau haut de borne */}
           <div className="mb-4 flex items-center justify-between rounded-t-xl border border-b-0 border-border bg-surface-raised px-4 py-2">
             <span className="font-display text-xs font-bold uppercase tracking-[0.25em] text-accent">
-              ★ Nova Dodge ★
+              ★ Bes Dodge ★
             </span>
             <span className="flex gap-1.5" aria-hidden="true">
               <span className="h-2 w-2 rounded-full bg-danger/80" />

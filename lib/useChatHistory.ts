@@ -10,7 +10,7 @@ import type { ChatMessage } from "@/lib/chat";
  */
 
 export const CHAT_HISTORY_KEY = "no…y.v1";
-const SYNC_EVENT = "nova-chat-history-updated";
+const SYNC_EVENT = "bes-chat-history-updated";
 const MAX_MESSAGES = 100;
 
 function readHistory(): ChatMessage[] {

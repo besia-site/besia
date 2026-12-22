@@ -19,8 +19,8 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
   title: {
-    default: "Nova Studio — Ce que l'IA et un développeur peuvent construire",
-    template: "%s · Nova Studio",
+    default: "BesIA — Ce que l'IA et un développeur peuvent construire",
+    template: "%s · BesIA",
   },
   description:
     "Site de démonstration : sites web, intégrations d'API, chatbot IA, catalogue d'assets 3D et mini-jeu — conçus avec l'assistant orchestré Hermes.",
