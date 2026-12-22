@@ -60,9 +60,42 @@ Copier `.env.example` vers `.env.local` et remplir les clés. **Ne jamais commit
 > pour une session unique. En production, brancher une vraie session utilisateur
 > (stockage serveur par utilisateur, chiffrement des tokens).
 
+## Activer le chatbot réel (Module 3)
+
+Le chatbot fonctionne sans configuration en **mode démo** (réponses pré-écrites,
+streaming simulé). Pour le brancher sur un vrai modèle :
+
+1. Copier `.env.example` vers `.env.local`.
+2. Décommenter et remplir **une** des options :
+   - `OPENAI_API_KEY` (+ optionnellement `CHAT_BASE_URL` pour un endpoint
+     compatible OpenAI : LM Studio, Ollama, proxy…) et `CHAT_MODEL` ;
+   - ou `ANTHROPIC_API_KEY` (+ `ANTHROPIC_MODEL`).
+3. Redémarrer le serveur — le widget bascule automatiquement en mode réel.
+
+## Catalogue & jeu (Modules 4-5)
+
+- **Catalogue** : les assets vivent dans `data/assets.json` (fichier commenté,
+  remplaçable par une API/BDD externe au même schéma). Panier persisté en
+  localStorage ; checkout **simulé** — aucun paiement réel. Pour brancher un
+  vrai paiement, remplacer le corps de `confirmOrder` dans
+  `components/catalog/CheckoutModal.tsx`.
+- **Jeu** (`/jeu`) : `components/game/DodgeGame.tsx`, canvas autonome.
+  Meilleur score et top 5 stockés en localStorage (clé `nova-dodge-top5`).
+
 ## Structure
 
 - `lib/design-tokens.ts` — design system unique (couleurs, typo, rayons) ; aucune couleur en dur ailleurs.
 - `components/` — composants partagés (Header, Footer, Button, Card, Badge, Modal, Input, DemoBanner).
 - `app/agenda/` + `lib/google-calendar.ts` — Module 2 : agenda + intégration Google Calendar.
 - `lib/demo-events.ts` — jeu de données de démonstration de l'agenda (généré autour du mois en cours).
+- `app/chatbot/` + `components/chat/` + `app/api/chat/` — Module 3 : chatbot (widget flottant + page).
+- `app/catalogue/` + `components/catalog/` + `lib/catalog.ts` + `lib/useCart.ts` — Module 4 : boutique d'assets 3D.
+- `app/jeu/` + `components/game/DodgeGame.tsx` — Module 5 : mini-jeu Nova Dodge.
+
+## Checklist de livraison
+
+- [x] Les 5 pages fonctionnent sans erreur console.
+- [x] Les 3 modes démo (agenda, chatbot, checkout) fonctionnent sans configuration.
+- [x] Le design system est respecté partout (tokens uniques).
+- [x] Build de production sans erreur (`npm run build`).
+- [x] README à jour.
