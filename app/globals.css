@@ -84,6 +84,48 @@ body {
   animation-delay: 0.4s;
 }
 
+/* ===== Logo BesIA (components/Logo.tsx) ===== */
+.bes-ligne, .bes-bloc, .bes-oeil-g, .bes-oeil-d, .bes-cube, .bes-croix, .bes-bouton {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.bes-ligne, .bes-bloc { transform-origin: left; }
+.bes-cube { transform-origin: bottom; }
+.bes-clin { opacity: 0; }
+
+/* Clin d'œil bref au survol */
+@keyframes bes-ferme { 0%, 60% { opacity: 0; } 60.1%, 100% { opacity: 1; } }
+@keyframes bes-arc { 0%, 60% { opacity: 1; } 60.1%, 100% { opacity: 0; } }
+/* Clin d'œil de temps en temps : 0,45 s toutes les 9 s */
+@keyframes bes-ferme-lent { 0%, 90% { opacity: 1; } 90.1%, 95% { opacity: 0; } 95.1%, 100% { opacity: 1; } }
+@keyframes bes-arc-lent { 0%, 90% { opacity: 0; } 90.1%, 95% { opacity: 1; } 95.1%, 100% { opacity: 0; } }
+/* Bes rédige : elle cligne des deux yeux */
+@keyframes bes-cligne { 0%, 70%, 100% { transform: none; } 82% { transform: scaleY(0.15); } }
+@keyframes bes-trace { from { transform: scaleX(0); } to { transform: none; } }
+@keyframes bes-saut {
+  0%, 100% { transform: none; }
+  20% { transform: scale(1.08, 0.86); }
+  50% { transform: translateY(-5px); }
+  80% { transform: scale(1.06, 0.9); }
+}
+@keyframes bes-appui { 0%, 50%, 100% { transform: none; } 25%, 75% { transform: scale(0.8); } }
+@keyframes bes-pop { 0%, 100% { transform: none; } 50% { transform: scale(1.5); } }
+
+.logo-vivant .bes-oeil-d { animation: bes-ferme-lent 9s infinite; }
+.logo-vivant .bes-clin { animation: bes-arc-lent 9s infinite; }
+.bes-parle .bes-oeil-g, .bes-parle .bes-oeil-d { animation: bes-cligne 1.2s ease-in-out infinite; }
+:is(.logo-survol, .logo-vivant):is(:hover, :focus-visible) .bes-oeil-d { animation: bes-ferme 0.7s 1 both; }
+:is(.logo-survol, .logo-vivant):is(:hover, :focus-visible) .bes-clin { animation: bes-arc 0.7s 1 both; }
+.logo-survol:is(:hover, :focus-visible) .bes-ligne { animation: bes-trace 0.3s ease-out both; }
+.logo-survol:is(:hover, :focus-visible) .bes-bloc { animation: bes-trace 0.35s 0.2s ease-out both; }
+.logo-survol:is(:hover, :focus-visible) .bes-cube { animation: bes-saut 0.6s ease-in-out; }
+.logo-survol:is(:hover, :focus-visible) .bes-croix { animation: bes-appui 0.5s ease-in-out; }
+.logo-survol:is(:hover, :focus-visible) .bes-bouton { animation: bes-pop 0.3s 0.5s ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.logo-vivant, .logo-survol, .bes-parle) [class^="bes-"] { animation: none !important; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

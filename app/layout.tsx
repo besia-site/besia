@@ -18,6 +18,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.besia.fr"),
   title: {
     default: "BesIA — Ce que l'IA et un développeur peuvent construire",
     template: "%s · BesIA",

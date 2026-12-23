@@ -5,17 +5,14 @@ import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import {
   ArrowRightIcon,
-  CalendarIcon,
   CartIcon,
   ChatIcon,
-  CubeIcon,
   GamepadIcon,
-  HomeIcon,
   PenIcon,
   PlugIcon,
-  SparkIcon,
   TrophyIcon,
 } from "@/components/icons";
+import { AgendaPiece, LogoMini, LogoPiece } from "@/components/Logo";
 
 type Demo = {
   href: string;
@@ -30,32 +27,32 @@ const demos: Demo[] = [
     href: "/",
     label: "Cette page",
     description: "La landing que vous lisez : design system unique, composants partagés, responsive.",
-    icon: <HomeIcon className="h-6 w-6" />,
+    icon: <LogoPiece name="sites" className="h-11 w-auto" />,
     badge: "Vous y êtes",
   },
   {
     href: "/agenda",
     label: "Agenda synchronisé",
     description: "Vue mois + liste, synchronisation Google Calendar en mode réel, jeu de données démo sans configuration.",
-    icon: <CalendarIcon className="h-6 w-6" />,
+    icon: <AgendaPiece className="h-11 w-auto" />,
   },
   {
     href: "/chatbot",
     label: "Chatbot IA",
     description: "Assistant conversationnel avec streaming, historique de session et réponses de secours hors ligne.",
-    icon: <ChatIcon className="h-6 w-6" />,
+    icon: <LogoPiece name="bots" className="h-11 w-auto" />,
   },
   {
     href: "/catalogue",
     label: "Catalogue d'assets 3D",
     description: "Boutique complète : filtres, tri, fiches produit, panier persistant et checkout simulé.",
-    icon: <CubeIcon className="h-6 w-6" />,
+    icon: <LogoPiece name="assets" className="h-11 w-auto" />,
   },
   {
     href: "/jeu",
     label: "Mini-jeu web",
     description: "Endless runner jouable au clavier et au tactile, score persistant, ambiance arcade.",
-    icon: <GamepadIcon className="h-6 w-6" />,
+    icon: <LogoPiece name="jeux" className="h-11 w-auto" />,
   },
 ];
 
@@ -96,7 +93,7 @@ export default function HomePage() {
           <div className="max-w-3xl">
             <div className="animate-rise">
               <Badge variant="accent">
-                <SparkIcon className="h-3.5 w-3.5" />
+                <LogoMini className="mr-0.5 h-3 w-auto" />
                 Site de démonstration
               </Badge>
             </div>
@@ -138,13 +135,11 @@ export default function HomePage() {
             <Link
               key={demo.href + demo.label}
               href={demo.href}
-              className={`animate-rise delay-${Math.min(index + 1, 4)} block focus:outline-none`}
+              className={`logo-survol animate-rise delay-${Math.min(index + 1, 4)} block focus:outline-none`}
             >
               <Card interactive className="flex h-full flex-col">
                 <div className="flex items-start justify-between gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-button bg-accent/15 text-accent-hover">
-                    {demo.icon}
-                  </span>
+                  {demo.icon}
                   <Badge variant={demo.badge ? "default" : "success"}>
                     {demo.badge ?? "Démo live"}
                   </Badge>

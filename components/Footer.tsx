@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { SparkIcon } from "./icons";
+import { Logo } from "./Logo";
 
 const footerLinks = [
   { href: "/", label: "Accueil" },
@@ -18,10 +18,7 @@ export function Footer() {
     <footer className="border-t border-border bg-surface/40">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-3">
         <div>
-          <p className="flex items-center gap-2 font-display text-base font-semibold">
-            <SparkIcon className="h-5 w-5 text-accent-hover" />
-            BesIA
-          </p>
+          <Logo className="h-8 w-auto" />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">
             Site de démonstration : sites web, intégrations d&apos;API, assistants IA,
             boutiques d&apos;assets 3D et jeux web — conçus et orchestrés avec Hermes.

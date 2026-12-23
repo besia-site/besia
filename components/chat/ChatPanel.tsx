@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button";
 import { Badge } from "@/components/Badge";
-import { ChatIcon, CloseIcon, SendIcon, TrashIcon } from "@/components/icons";
+import { LogoPiece } from "@/components/Logo";
+import { CloseIcon, SendIcon, TrashIcon } from "@/components/icons";
 import { useChatHistory } from "@/lib/useChatHistory";
 import type { ChatMessage } from "@/lib/chat";
 
@@ -150,8 +151,8 @@ export function ChatPanel({ variant = "widget", onClose }: Props) {
     >
       {/* En-tête */}
       <div className="flex items-center gap-3 border-b border-border bg-surface-raised px-4 py-3">
-        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/15 text-accent-hover">
-          <ChatIcon className="h-4 w-4" />
+        <span className={streaming ? "bes-parle" : "logo-vivant"}>
+          <LogoPiece name="bots" className="h-9 w-auto" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-semibold text-foreground">Bes — assistant de démo</p>

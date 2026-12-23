@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { CloseIcon, MenuIcon, SparkIcon } from "./icons";
+import { CloseIcon, MenuIcon } from "./icons";
+import { Logo } from "./Logo";
 
 const navLinks = [
   { href: "/", label: "Accueil" },
@@ -26,13 +27,11 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight"
+          aria-label="BesIA, accueil"
+          className="logo-vivant flex items-center"
           onClick={() => setOpen(false)}
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-button bg-accent/15 text-accent-hover">
-            <SparkIcon className="h-5 w-5" />
-          </span>
-          BesIA
+          <Logo className="h-8 w-auto" />
         </Link>
 
         {/* Navigation desktop */}
