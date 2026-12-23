@@ -98,7 +98,7 @@ export function CatalogClient({ assets }: CatalogClientProps) {
           <button
             type="button"
             onClick={() => setCartOpen(true)}
-            className="ml-auto inline-flex h-10 items-center gap-2 rounded-button border border-accent/40 bg-accent/15 px-4 text-sm font-medium text-accent-hover transition-colors hover:bg-accent hover:text-white cursor-pointer"
+            className="ml-auto inline-flex h-10 items-center gap-2 rounded-button border border-accent/40 bg-accent/15 px-4 text-sm font-medium text-accent-hover transition-colors hover:bg-accent hover:text-background cursor-pointer"
           >
             <CartIcon className="h-4.5 w-4.5" />
             Panier

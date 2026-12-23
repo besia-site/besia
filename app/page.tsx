@@ -48,8 +48,8 @@ const demos: Demo[] = [
   },
   {
     href: "/jeu",
-    label: "Mini-jeu web",
-    description: "Endless runner jouable au clavier et au tactile, score persistant, ambiance arcade.",
+    label: "Jeux web",
+    description: "Alien Dévoreur, un jeu 3D complet, et Bes Dodge, un petit jeu d'esquive. Au clavier ou au doigt.",
     icon: <LogoPiece name="jeux" className="h-11 w-auto" />,
   },
 ];

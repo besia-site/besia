@@ -1,28 +1,1480 @@
 {
   "_commentaire": [
-    "Données du catalogue (Module 4).",
-    "Fichier volontairement statique et commenté : il est facilement remplaçable",
-    "par une API ou une base de données externe (même schéma JSON).",
-    "Champs : id, name, category (Personnages|Props|Environnements|Véhicules),",
-    "price (EUR), promoPrice (optionnel), formats, meshes, polygons,",
-    "isNew, isPromo, popularity (0-100), releaseDate (ISO), description, tags, hue (teinte du visuel placeholder)."
+    "Catalogue (Module 4). Remplaçable par une API ou une base de données (même schéma).",
+    "Avec « apercu » : vrai personnage de la bibliothèque de Seb. Images et vidéos dans public/catalogue-3d/<id>/, sans fichier 3D téléchargeable. price null = prix pas encore fixé.",
+    "Sans « apercu » : pack d'exemple fictif, qui sert à montrer le panier.",
+    "popularity : ordre d'affichage. promoPrice, isNew, isPromo : packs d'exemple seulement."
   ],
   "assets": [
     {
-      "id": "pack-chevaliers-medievaux",
-      "name": "Pack Chevaliers Médiévaux",
+      "id": "serpent-deux-tetes",
+      "name": "Serpent à deux têtes",
       "category": "Personnages",
-      "price": 24.9,
-      "formats": ["FBX", "GLB", "Blender"],
-      "meshes": 42,
-      "polygons": 118000,
-      "isNew": true,
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 76496,
+      "isNew": false,
       "isPromo": false,
-      "popularity": 88,
-      "releaseDate": "2026-11-20",
-      "description": "Six chevaliers articulés avec armures, épées, boucliers et capes. Rig complet prêt pour l'animation, textures PBR 2K. Idéal pour les RPG et strategy médiévaux.",
-      "tags": ["médiéval", "riggé", "PBR", "fantasy"],
-      "hue": 265
+      "popularity": 1000,
+      "releaseDate": "2026-12-24",
+      "description": "Un serpent des marais aux écailles toxiques. Ses deux têtes bougent séparément, mordent et se disputent.",
+      "tags": [
+        "boss",
+        "marais",
+        "créature"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Intimidation"
+          },
+          {
+            "cle": "marche",
+            "nom": "Ondulation"
+          },
+          {
+            "cle": "course",
+            "nom": "Crachat acide"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Double morsure"
+          },
+          {
+            "cle": "danse",
+            "nom": "Dispute des têtes"
+          }
+        ],
+        "animations": 95,
+        "os": 46
+      }
+    },
+    {
+      "id": "dompteur-lion",
+      "name": "Lion dompteur",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 60000,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 999,
+      "releaseDate": "2026-12-24",
+      "description": "Un lion debout comme un homme, crinière épaisse, gilet rouge et bracelets dorés.",
+      "tags": [
+        "boss",
+        "cirque",
+        "animal"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 26
+      }
+    },
+    {
+      "id": "alien-ravageur",
+      "name": "Alien ravageur",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 60000,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 998,
+      "releaseDate": "2026-12-24",
+      "description": "Une brute verte aux plaques d'armure et aux veines lumineuses. Sa queue suit ses mouvements.",
+      "tags": [
+        "alien",
+        "boss",
+        "science-fiction"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 88,
+        "os": 40
+      }
+    },
+    {
+      "id": "robot-de-maintenance",
+      "name": "Robot de maintenance",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59998,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 997,
+      "releaseDate": "2026-12-24",
+      "description": "Un petit robot rond et amical, avec un écran souriant à la place du visage.",
+      "tags": [
+        "robot",
+        "science-fiction",
+        "compagnon"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 23
+      }
+    },
+    {
+      "id": "explorateur-kip",
+      "name": "Kip l'explorateur",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59985,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 996,
+      "releaseDate": "2026-12-24",
+      "description": "Un jeune alien turquoise coiffé d'une feuille, prêt à partir avec son sac à dos.",
+      "tags": [
+        "alien",
+        "aventure",
+        "compagnon"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 23
+      }
+    },
+    {
+      "id": "epouvantail-citrouille",
+      "name": "Épouvantail citrouille",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59998,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 995,
+      "releaseDate": "2026-12-24",
+      "description": "Une tête de citrouille au sourire taillé, une tunique de toile rapiécée.",
+      "tags": [
+        "halloween",
+        "ferme",
+        "monstre"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 31
+      }
+    },
+    {
+      "id": "bebe-alien",
+      "name": "Bébé alien",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59998,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 994,
+      "releaseDate": "2026-12-24",
+      "description": "Tout rond, deux antennes lumineuses et de grands yeux. La première forme du héros d'Alien Dévoreur.",
+      "tags": [
+        "alien",
+        "mignon",
+        "héros"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 23
+      }
+    },
+    {
+      "id": "golem-de-cristal",
+      "name": "Golem de cristal",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 60000,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 993,
+      "releaseDate": "2026-12-24",
+      "description": "Un géant de pierre grise, hérissé de cristaux turquoise aux épaules.",
+      "tags": [
+        "boss",
+        "pierre",
+        "fantastique"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 23
+      }
+    },
+    {
+      "id": "monsieur-loyal",
+      "name": "Monsieur Loyal",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59992,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 992,
+      "releaseDate": "2026-12-24",
+      "description": "Le maître de piste : veste rouge, haut-de-forme et moustache en crocs.",
+      "tags": [
+        "boss",
+        "cirque",
+        "humain"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 39
+      }
+    },
+    {
+      "id": "oracle-couronne",
+      "name": "Oracle couronné",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59150,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 991,
+      "releaseDate": "2026-12-24",
+      "description": "Un être ancien à la peau bleu nuit, couronné d'or, dans une longue robe de cérémonie.",
+      "tags": [
+        "alien",
+        "magie",
+        "mystère"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 57
+      }
+    },
+    {
+      "id": "robot-a-remontoir",
+      "name": "Robot à remontoir",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 60000,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 990,
+      "releaseDate": "2026-12-24",
+      "description": "Un jouet en fer-blanc rouge, avec ses rivets, ses cadrans et sa clé dans le dos.",
+      "tags": [
+        "robot",
+        "jouet",
+        "rétro"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 23
+      }
+    },
+    {
+      "id": "reine-mante",
+      "name": "Reine mante",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59994,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 989,
+      "releaseDate": "2026-12-24",
+      "description": "Une mante géante aux ailes en forme de feuilles, qui se déplient quand elle s'envole.",
+      "tags": [
+        "boss",
+        "insecte",
+        "jungle"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 88,
+        "os": 29
+      }
+    },
+    {
+      "id": "druidesse-champignon",
+      "name": "Druidesse champignon",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59998,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 988,
+      "releaseDate": "2026-12-24",
+      "description": "Une gardienne à la peau pâle, coiffée d'un grand chapeau bleu, vêtue de mousse.",
+      "tags": [
+        "magie",
+        "forêt",
+        "alien"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 47
+      }
+    },
+    {
+      "id": "clown-colosse",
+      "name": "Clown colosse",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 60000,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 987,
+      "releaseDate": "2026-12-24",
+      "description": "Une carrure de déménageur, une perruque arc-en-ciel et d'énormes chaussures.",
+      "tags": [
+        "clown",
+        "cirque",
+        "boss"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 23
+      }
+    },
+    {
+      "id": "squelette-en-smoking",
+      "name": "Squelette en smoking",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59788,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 986,
+      "releaseDate": "2026-12-24",
+      "description": "Un meneur de revue tout en os, en queue-de-pie et haut-de-forme.",
+      "tags": [
+        "squelette",
+        "cirque",
+        "halloween"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 39
+      }
+    },
+    {
+      "id": "chaman-des-marais",
+      "name": "Chaman des marais",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59688,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 985,
+      "releaseDate": "2026-12-24",
+      "description": "Un batracien ventru, collier d'os et coiffe de plumes.",
+      "tags": [
+        "alien",
+        "marais",
+        "magie"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 39
+      }
+    },
+    {
+      "id": "chouette-des-neiges",
+      "name": "Chouette des neiges",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59996,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 984,
+      "releaseDate": "2026-12-24",
+      "description": "Une chouette géante au plumage blanc et aux grands yeux bleus.",
+      "tags": [
+        "boss",
+        "neige",
+        "animal"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 23
+      }
+    },
+    {
+      "id": "guerrier-orc",
+      "name": "Guerrier orc",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 60000,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 983,
+      "releaseDate": "2026-12-24",
+      "description": "Peau verte, petites défenses, armure de cuir et épaulières de métal.",
+      "tags": [
+        "orc",
+        "fantastique",
+        "guerrier"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 33
+      }
+    },
+    {
+      "id": "alien-rodeur",
+      "name": "Alien rôdeur",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 60000,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 982,
+      "releaseDate": "2026-12-24",
+      "description": "Un alien mince à la peau tachetée, trois doigts à chaque main et une courte queue.",
+      "tags": [
+        "alien",
+        "science-fiction",
+        "héros"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 88,
+        "os": 27
+      }
+    },
+    {
+      "id": "seau-de-popcorn",
+      "name": "Seau de popcorn",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 60000,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 981,
+      "releaseDate": "2026-12-24",
+      "description": "Un seau rayé rouge et blanc, monté sur deux jambes et de très mauvaise humeur.",
+      "tags": [
+        "cirque",
+        "nourriture",
+        "monstre"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 33
+      }
+    },
+    {
+      "id": "ancien-champignon",
+      "name": "Ancien champignon",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59998,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 980,
+      "releaseDate": "2026-12-24",
+      "description": "Un vieux sage au chapeau rouge à pois, avec une longue barbe de racines.",
+      "tags": [
+        "boss",
+        "forêt",
+        "magie"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 23
+      }
+    },
+    {
+      "id": "reine-cameleon",
+      "name": "Reine caméléon",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59998,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 979,
+      "releaseDate": "2026-12-24",
+      "description": "Une crête en guise de couronne, des écailles vertes et orange, une queue enroulée.",
+      "tags": [
+        "boss",
+        "jungle",
+        "animal"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 88,
+        "os": 30
+      }
+    },
+    {
+      "id": "fermier",
+      "name": "Fermier",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 60000,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 978,
+      "releaseDate": "2026-12-24",
+      "description": "Chapeau de paille, barbe blanche, salopette et bottes en caoutchouc.",
+      "tags": [
+        "ferme",
+        "humain",
+        "villageois"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 33
+      }
+    },
+    {
+      "id": "ours-polaire-guerrier",
+      "name": "Ours polaire guerrier",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59998,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 977,
+      "releaseDate": "2026-12-24",
+      "description": "Un chef de clan en armure de glace bleue.",
+      "tags": [
+        "boss",
+        "neige",
+        "guerrier"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 33
+      }
+    },
+    {
+      "id": "diablotin-a-ressort",
+      "name": "Diablotin à ressort",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59998,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 976,
+      "releaseDate": "2026-12-24",
+      "description": "Un farceur en costume orange, grelots au bonnet et aux chaussures.",
+      "tags": [
+        "cirque",
+        "clown",
+        "farce"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 23
+      }
+    },
+    {
+      "id": "petite-planete",
+      "name": "Petite planète",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59994,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 975,
+      "releaseDate": "2026-12-24",
+      "description": "Un globe avec ses continents et ses océans, porté par des bras et des jambes dorés.",
+      "tags": [
+        "boss",
+        "espace",
+        "insolite"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 33
+      }
+    },
+    {
+      "id": "poupee-de-porcelaine",
+      "name": "Poupée de porcelaine",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59998,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 974,
+      "releaseDate": "2026-12-24",
+      "description": "Boucles blondes, robe bleue à volants et visage fêlé.",
+      "tags": [
+        "jouet",
+        "halloween",
+        "cirque"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 39
+      }
+    },
+    {
+      "id": "fleur-carnivore",
+      "name": "Fleur carnivore",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 59994,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 973,
+      "releaseDate": "2026-12-24",
+      "description": "Des pétales jaunes autour d'une gueule pleine de dents.",
+      "tags": [
+        "boss",
+        "plante",
+        "jungle"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 33
+      }
+    },
+    {
+      "id": "ours-de-cirque",
+      "name": "Ours de cirque",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 60000,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 972,
+      "releaseDate": "2026-12-24",
+      "description": "Un ours brun en fez rouge et collerette blanche.",
+      "tags": [
+        "cirque",
+        "animal",
+        "compagnon"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 33
+      }
+    },
+    {
+      "id": "squelette",
+      "name": "Squelette",
+      "category": "Personnages",
+      "price": null,
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
+      "meshes": 1,
+      "polygons": 60040,
+      "isNew": false,
+      "isPromo": false,
+      "popularity": 971,
+      "releaseDate": "2026-12-24",
+      "description": "Un squelette simple, sans vêtement ni accessoire, à habiller selon votre univers.",
+      "tags": [
+        "squelette",
+        "halloween",
+        "monstre"
+      ],
+      "hue": 0,
+      "apercu": {
+        "actions": [
+          {
+            "cle": "attente",
+            "nom": "Attente"
+          },
+          {
+            "cle": "marche",
+            "nom": "Marche"
+          },
+          {
+            "cle": "course",
+            "nom": "Course"
+          },
+          {
+            "cle": "attaque",
+            "nom": "Attaque"
+          },
+          {
+            "cle": "danse",
+            "nom": "Danse"
+          }
+        ],
+        "animations": 87,
+        "os": 33
+      }
     },
     {
       "id": "props-sci-fi",
@@ -30,7 +1482,10 @@
       "category": "Props",
       "price": 14.5,
       "promoPrice": 9.9,
-      "formats": ["FBX", "GLB"],
+      "formats": [
+        "FBX",
+        "GLB"
+      ],
       "meshes": 68,
       "polygons": 54000,
       "isNew": false,
@@ -38,7 +1493,11 @@
       "popularity": 92,
       "releaseDate": "2026-08-14",
       "description": "Soixante-huit props de science-fiction : caisses, conteneurs, panneaux holographiques, tuyauterie, consoles. Optimisés pour les levels design spatiaux.",
-      "tags": ["sci-fi", "props", "modulaire"],
+      "tags": [
+        "sci-fi",
+        "props",
+        "modulaire"
+      ],
       "hue": 195
     },
     {
@@ -46,7 +1505,10 @@
       "name": "Arbres Stylisés Low-Poly",
       "category": "Environnements",
       "price": 8.9,
-      "formats": ["GLB", "Blender"],
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
       "meshes": 24,
       "polygons": 12000,
       "isNew": false,
@@ -54,7 +1516,11 @@
       "popularity": 76,
       "releaseDate": "2026-06-02",
       "description": "Vingt-quatre arbres et buissons low-poly déclinaisons (chêne, pin, palmier, arbuste). Parfaits pour les jeux mobiles et les environnements stylisés.",
-      "tags": ["low-poly", "nature", "mobile"],
+      "tags": [
+        "low-poly",
+        "nature",
+        "mobile"
+      ],
       "hue": 130
     },
     {
@@ -62,7 +1528,11 @@
       "name": "Voitures Arcade",
       "category": "Véhicules",
       "price": 19.9,
-      "formats": ["FBX", "GLB", "Blender"],
+      "formats": [
+        "FBX",
+        "GLB",
+        "Blender"
+      ],
       "meshes": 18,
       "polygons": 46000,
       "isNew": true,
@@ -70,7 +1540,11 @@
       "popularity": 81,
       "releaseDate": "2026-12-01",
       "description": "Dix-huit voitures au style arcade : berlines, pick-ups, Formula. Phares et feux avec matériaux dédiés, roues séparées pour l'animation.",
-      "tags": ["véhicules", "arcade", "animé"],
+      "tags": [
+        "véhicules",
+        "arcade",
+        "animé"
+      ],
       "hue": 15
     },
     {
@@ -79,7 +1553,10 @@
       "category": "Environnements",
       "price": 29.9,
       "promoPrice": 21.9,
-      "formats": ["FBX", "Blender"],
+      "formats": [
+        "FBX",
+        "Blender"
+      ],
       "meshes": 96,
       "polygons": 88000,
       "isNew": false,
@@ -87,31 +1564,22 @@
       "popularity": 85,
       "releaseDate": "2026-05-18",
       "description": "Kit modulaire complet de donjon : murs, colonnes, escaliers, grilles, torches. Snap-grid propre, idéal pour les niveaux roguelike.",
-      "tags": ["donjon", "modulaire", "fantasy"],
+      "tags": [
+        "donjon",
+        "modulaire",
+        "fantasy"
+      ],
       "hue": 260
-    },
-    {
-      "id": "perso-fantaisie-heros",
-      "name": "Héros Fantaisie — Chevalier Lourd",
-      "category": "Personnages",
-      "price": 9.9,
-      "formats": ["GLB", "Blender"],
-      "meshes": 8,
-      "polygons": 32000,
-      "isNew": false,
-      "isPromo": false,
-      "popularity": 70,
-      "releaseDate": "2026-09-10",
-      "description": "Un chevalier lourd complet : modèle, rig, cinq skins d'armure. Textures 4K, animations de marche et d'attaque incluses.",
-      "tags": ["fantasy", "riggé", "héros"],
-      "hue": 275
     },
     {
       "id": "vaisseau-spatial",
       "name": "Vaisseau Spatial Explorateur",
       "category": "Véhicules",
       "price": 22.5,
-      "formats": ["FBX", "GLB"],
+      "formats": [
+        "FBX",
+        "GLB"
+      ],
       "meshes": 12,
       "polygons": 67000,
       "isNew": false,
@@ -119,7 +1587,11 @@
       "popularity": 79,
       "releaseDate": "2026-07-22",
       "description": "Vaisseau explorateur détaillé : coque, ailes rétractables, cockpit, moteurs lumineux. LODs fournis pour les scènes encombrées.",
-      "tags": ["sci-fi", "vaisseau", "LOD"],
+      "tags": [
+        "sci-fi",
+        "vaisseau",
+        "LOD"
+      ],
       "hue": 210
     },
     {
@@ -127,7 +1599,11 @@
       "name": "Pack Forêt Enchantée",
       "category": "Environnements",
       "price": 34.9,
-      "formats": ["FBX", "GLB", "Blender"],
+      "formats": [
+        "FBX",
+        "GLB",
+        "Blender"
+      ],
       "meshes": 120,
       "polygons": 152000,
       "isNew": true,
@@ -135,7 +1611,11 @@
       "popularity": 90,
       "releaseDate": "2026-12-10",
       "description": "Environnement complet de forêt enchantée : arbres luminescents, mushrooms géants, ruines, brume volumétrique documentée. Scène Blender de démonstration incluse.",
-      "tags": ["forêt", "magique", "scène complète"],
+      "tags": [
+        "forêt",
+        "magique",
+        "scène complète"
+      ],
       "hue": 150
     },
     {
@@ -143,7 +1623,10 @@
       "name": "Armes Légendaires",
       "category": "Props",
       "price": 11.9,
-      "formats": ["FBX", "GLB"],
+      "formats": [
+        "FBX",
+        "GLB"
+      ],
       "meshes": 30,
       "polygons": 28000,
       "isNew": false,
@@ -151,32 +1634,22 @@
       "popularity": 74,
       "releaseDate": "2026-04-05",
       "description": "Trente armes fantastiques : épées, haches, sceptres, arcs. Matériaux émissifs pour les effets magiques, pivot arms prêt pour l'animation.",
-      "tags": ["armes", "fantasy", "émissif"],
+      "tags": [
+        "armes",
+        "fantasy",
+        "émissif"
+      ],
       "hue": 45
-    },
-    {
-      "id": "pnj-villageois",
-      "name": "PNJ Villageois — Pack 12",
-      "category": "Personnages",
-      "price": 16.9,
-      "promoPrice": 12.9,
-      "formats": ["GLB", "Blender"],
-      "meshes": 36,
-      "polygons": 74000,
-      "isNew": false,
-      "isPromo": true,
-      "popularity": 83,
-      "releaseDate": "2026-10-01",
-      "description": "Douze villageois variés (forgeron, marchande, enfant, vieillard…) avec rigs communs et trois tenues chacun. Stylisés, compatibles mobile.",
-      "tags": ["PNJ", "village", "stylisé"],
-      "hue": 30
     },
     {
       "id": "moto-cyberpunk",
       "name": "Moto Cyberpunk",
       "category": "Véhicules",
       "price": 13.5,
-      "formats": ["FBX", "GLB"],
+      "formats": [
+        "FBX",
+        "GLB"
+      ],
       "meshes": 10,
       "polygons": 39000,
       "isNew": true,
@@ -184,7 +1657,11 @@
       "popularity": 68,
       "releaseDate": "2026-11-28",
       "description": "Moto cyberpunk avec néons émissifs, géométrie low-poly propre et roues animables. Deux colorways inclus.",
-      "tags": ["cyberpunk", "moto", "néon"],
+      "tags": [
+        "cyberpunk",
+        "moto",
+        "néon"
+      ],
       "hue": 300
     },
     {
@@ -192,7 +1669,10 @@
       "name": "Plantes Aliennes Bioluminescentes",
       "category": "Environnements",
       "price": 12.9,
-      "formats": ["GLB", "Blender"],
+      "formats": [
+        "GLB",
+        "Blender"
+      ],
       "meshes": 20,
       "polygons": 22000,
       "isNew": false,
@@ -200,31 +1680,22 @@
       "popularity": 66,
       "releaseDate": "2026-03-15",
       "description": "Vingt flores extraterrestres avec matériaux émissifs animables (pulsation). Parfaits pour les planètes alien et grottes bioluminescentes.",
-      "tags": ["alien", "émissif", "flore"],
+      "tags": [
+        "alien",
+        "émissif",
+        "flore"
+      ],
       "hue": 170
-    },
-    {
-      "id": "boss-dragon",
-      "name": "Boss — Dragon de Caverne",
-      "category": "Personnages",
-      "price": 39.9,
-      "formats": ["FBX", "GLB", "Blender"],
-      "meshes": 14,
-      "polygons": 185000,
-      "isNew": false,
-      "isPromo": false,
-      "popularity": 95,
-      "releaseDate": "2026-02-20",
-      "description": "Dragon boss complet : rig facial, ailes animées, quatre patterns d'attaque documentés. Le best-seller du catalogue.",
-      "tags": ["dragon", "boss", "riggé"],
-      "hue": 0
     },
     {
       "id": "mobilier-medieval",
       "name": "Mobilier Médiéval",
       "category": "Props",
       "price": 7.9,
-      "formats": ["FBX", "GLB"],
+      "formats": [
+        "FBX",
+        "GLB"
+      ],
       "meshes": 44,
       "polygons": 31000,
       "isNew": false,
@@ -232,7 +1703,11 @@
       "popularity": 61,
       "releaseDate": "2026-01-12",
       "description": "Quarante-quatre props de mobilier : tables, bancs, tonneaux, cheminées, lustres. Textures PBR 1K, optimisés Intérieur.",
-      "tags": ["mobilier", "intérieur", "médiéval"],
+      "tags": [
+        "mobilier",
+        "intérieur",
+        "médiéval"
+      ],
       "hue": 35
     }
   ]

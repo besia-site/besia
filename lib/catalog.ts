@@ -13,7 +13,8 @@ export type Asset = {
   id: string;
   name: string;
   category: Category;
-  price: number;
+  /** null : vrai modèle dont le prix n'est pas fixé, donc pas d'ajout au panier. */
+  price: number | null;
   promoPrice?: number;
   formats: string[];
   meshes: number;
@@ -24,13 +25,18 @@ export type Asset = {
   releaseDate: string;
   description: string;
   tags: string[];
-  hue: number;
+  /** Vrai modèle de la bibliothèque : image et animations filmées dans public/catalogue/<id>/. */
+  apercu?: { actions: { cle: string; nom: string }[]; animations: number; os: number };
 };
+
+export function cheminApercu(asset: Asset, fichier: string): string {
+  return `/catalogue-3d/${asset.id}/${fichier}`;
+}
 
 export type SortKey = "populaire" | "prix-asc" | "prix-desc" | "nouveaute";
 
 export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
-  { value: "populaire", label: "Popularité" },
+  { value: "populaire", label: "Sélection" },
   { value: "nouveaute", label: "Nouveautés" },
   { value: "prix-asc", label: "Prix croissant" },
   { value: "prix-desc", label: "Prix décroissant" },
@@ -46,7 +52,7 @@ export function getAssetById(id: string): Asset | undefined {
 
 /** Prix affiché : promo si active, sinon prix normal. */
 export function effectivePrice(asset: Asset): number {
-  return asset.isPromo && asset.promoPrice != null ? asset.promoPrice : asset.price;
+  return (asset.isPromo && asset.promoPrice != null ? asset.promoPrice : asset.price) ?? 0;
 }
 
 export function formatPrice(value: number): string {
@@ -67,14 +73,14 @@ export function filterAndSortAssets(
     result = result.filter((a) => a.category === options.category);
   }
   if (options.maxPrice != null) {
-    result = result.filter((a) => effectivePrice(a) <= options.maxPrice!);
+    result = result.filter((a) => a.price != null && effectivePrice(a) <= options.maxPrice!);
   }
   switch (options.sort) {
     case "prix-asc":
-      result.sort((a, b) => effectivePrice(a) - effectivePrice(b));
+      result.sort((a, b) => Number(a.price == null) - Number(b.price == null) || effectivePrice(a) - effectivePrice(b));
       break;
     case "prix-desc":
-      result.sort((a, b) => effectivePrice(b) - effectivePrice(a));
+      result.sort((a, b) => Number(a.price == null) - Number(b.price == null) || effectivePrice(b) - effectivePrice(a));
       break;
     case "nouveaute":
       result.sort((a, b) => b.releaseDate.localeCompare(a.releaseDate));

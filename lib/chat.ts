@@ -82,7 +82,7 @@ const demoAnswers: { keywords: string[]; answer: string }[] = [
   {
     keywords: ["jeu", "game", "jouer", "runner", "score"],
     answer:
-      "La page Jeu propose un mini endless runner jouable au clavier et au tactile, avec score en temps réel et meilleur score persisté. C'est une démonstration de développement de jeux web — le même savoir-faire que pour des jeux vidéo personnalisés.",
+      "La page Jeu présente Alien Dévoreur, un jeu 3D qui se joue dans le navigateur, et Bes Dodge, un petit jeu d'esquive. Les deux sont gratuits et fonctionnent au clavier comme au doigt.",
   },
   {
     keywords: ["techno", "stack", "next", "framework", "code", "développé"],

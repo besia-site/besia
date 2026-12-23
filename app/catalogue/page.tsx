@@ -6,7 +6,7 @@ import { DemoBanner } from "@/components/DemoBanner";
 export const metadata: Metadata = {
   title: "Catalogue",
   description:
-    "Boutique de démonstration : packs d'assets 3D (personnages, props, environnements, véhicules) avec filtres, panier persistant et checkout simulé.",
+    "Des personnages 3D animés à voir en mouvement : aliens, robots, monstres et artistes de cirque. Boutique de démonstration.",
 };
 
 /**
@@ -19,13 +19,12 @@ export default function CataloguePage() {
 
   return (
     <>
-      <DemoBanner message="Site de démonstration — assets fictifs, panier et checkout simulés (aucun paiement réel)." />
+      <DemoBanner message="Les personnages sont de vrais modèles, pas encore en vente. Les autres packs sont des exemples, et tout paiement est simulé." />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <h1 className="font-display text-3xl font-bold sm:text-4xl">Catalogue d&apos;assets 3D</h1>
         <p className="mt-2 max-w-2xl text-muted">
-          {assets.length} packs prêts pour l&apos;intégration : personnages, props, environnements
-          et véhicules. Filtres, panier persistant et commande simulée — le tout branchable sur une
-          vraie boutique.
+          {assets.filter((a) => a.apercu).length} personnages animés, à voir en mouvement. Ouvrez une
+          fiche pour les faire marcher, courir, attaquer ou danser.
         </p>
         <div className="mt-8">
           <CatalogClient assets={assets} />

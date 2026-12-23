@@ -64,6 +64,15 @@
 .bs-panneau-liste { list-style: none; margin: 1.25rem 0 0; padding: 0; font-weight: 500; }
 .bs-panneau-liste li { padding-block: 0.75rem; border-top: 1px solid var(--color-background); }
 
+/* 4 bis. Vitrine : texte et vraie image. Capture : image seule, en grand */
+.bs-image { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
+.bs-vitrine { align-items: center; }
+.bs-capture { margin: 0; }
+.bs-capture figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--color-muted); }
+
+/* 4 ter. Jeu : cadre jouable */
+.bs-jeu { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 70svh; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-background); }
+
 /* 5. Étapes : seulement un vrai déroulé, dans l'ordre */
 .bs-etapes { display: grid; gap: 2rem; list-style: none; margin: 0; padding: 0; counter-reset: etape; }
 .bs-etapes > li { counter-increment: etape; }
@@ -130,6 +139,7 @@
   .bs-section, .bs-appel { padding-block: 6rem; }
   .bs-grille-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bs-grille-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bs-jeu { min-height: 0; }
   .bs-duo { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
   .bs-etapes { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
   .bs-appel .bs-panneau { padding: 4rem; }

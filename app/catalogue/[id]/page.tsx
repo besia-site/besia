@@ -12,10 +12,11 @@ import { Badge } from "@/components/Badge";
 import { Button } from "@/components/Button";
 import { AssetPreview } from "@/components/catalog/AssetCard";
 import { AddToCartButton } from "@/components/catalog/AddToCartButton";
+import { LecteurActions } from "@/components/catalog/AssetMedia";
 
 type PageProps = { params: Promise<{ id: string }> };
 
-/** Génère les 14 fiches produit au build (pas de rendering à la demande). */
+/** Génère toutes les fiches produit au build (pas de rendering à la demande). */
 export function generateStaticParams() {
   return getAssets().map((asset) => ({ id: asset.id }));
 }
@@ -49,17 +50,17 @@ export default async function AssetPage({ params }: PageProps) {
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2">
         <div>
-          <AssetPreview asset={asset} className="aspect-[4/3] w-full rounded-card border border-border shadow-card" />
-          <p className="mt-2 text-center text-xs text-muted">
-            Aperçu placeholder — les rendus finaux seront injectés via la BDD.
-          </p>
+          {asset.apercu ? (
+            <LecteurActions asset={asset} />
+          ) : (
+            <AssetPreview asset={asset} className="aspect-square w-full rounded-card border border-border" />
+          )}
         </div>
 
         <div className="flex flex-col gap-4">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="accent">{asset.category}</Badge>
-            {asset.isNew ? <Badge variant="success">Nouveau</Badge> : null}
-            {asset.isPromo ? <Badge variant="warning">Promo</Badge> : null}
+            {asset.apercu ? asset.tags.map((tag) => <Badge key={tag}>{tag}</Badge>) : <Badge>Exemple fictif</Badge>}
           </div>
 
           <h1 className="font-display text-3xl font-bold">{asset.name}</h1>
@@ -67,8 +68,8 @@ export default async function AssetPage({ params }: PageProps) {
 
           <dl className="grid grid-cols-2 gap-3 rounded-card border border-border bg-surface p-4 text-sm">
             <div>
-              <dt className="text-muted">Meshes</dt>
-              <dd className="font-medium">{asset.meshes}</dd>
+              <dt className="text-muted">{asset.apercu ? "Animations" : "Meshes"}</dt>
+              <dd className="font-medium">{asset.apercu ? asset.apercu.animations : asset.meshes}</dd>
             </div>
             <div>
               <dt className="text-muted">Polygones</dt>
@@ -79,28 +80,31 @@ export default async function AssetPage({ params }: PageProps) {
               <dd className="font-medium">{asset.formats.join(", ")}</dd>
             </div>
             <div>
-              <dt className="text-muted">Popularité</dt>
-              <dd className="font-medium">{asset.popularity} ventes</dd>
+              <dt className="text-muted">{asset.apercu ? "Os du squelette" : "Statut"}</dt>
+              <dd className="font-medium">{asset.apercu ? asset.apercu.os : "Pack d'exemple"}</dd>
             </div>
           </dl>
 
-          <div className="flex items-center gap-3">
-            <span className="font-display text-3xl font-bold">{formatPrice(price)}</span>
-            {asset.isPromo ? (
-              <span className="text-lg text-muted line-through">{formatPrice(asset.price)}</span>
-            ) : null}
-          </div>
+          {asset.price != null ? (
+            <div className="flex items-center gap-3">
+              <span className="font-display text-3xl font-bold">{formatPrice(price)}</span>
+              {asset.isPromo ? (
+                <span className="text-lg text-muted line-through">{formatPrice(asset.price)}</span>
+              ) : null}
+            </div>
+          ) : null}
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-            <AddToCartButton assetId={asset.id} />
+            {asset.price != null ? <AddToCartButton assetId={asset.id} /> : null}
             <Button variant="secondary" href="/catalogue" className="sm:w-auto">
-              Voir les autres packs
+              Voir tout le catalogue
             </Button>
           </div>
 
           <p className="text-xs text-muted">
-            Licence d&apos;usage jeu vidéo et applications interactives. Achat simulé — aucun
-            paiement réel n&apos;est effectué.
+            {asset.apercu
+              ? "Personnage créé avec l'aide de l'IA, puis animé dans Blender. Présenté en démonstration : il n'est pas encore en vente."
+              : "Pack fictif, pour montrer le fonctionnement de la boutique. Achat simulé, aucun paiement réel."}
           </p>
         </div>
       </div>

@@ -2,6 +2,7 @@
  * Blocs du design system BesIA. Une page = une suite de ces blocs, rien d'autre.
  * Règles : design-system/REGLES.md. Styles : app/besia.css (copie, ne pas modifier).
  */
+import Image from "next/image";
 import Link from "next/link";
 import type { InputHTMLAttributes, ReactNode } from "react";
 import { Button } from "./Button";
@@ -94,6 +95,32 @@ export function Duo({ offre, titre, texte, panneau, liste, action }: { offre: Of
         </div>
       </div>
     </section>
+  );
+}
+
+/** 4 bis. Vitrine : une explication et une vraie image du produit. */
+export function Vitrine({ titre, texte, image, alt, action }: { titre: string; texte: string; image: string; alt: string; action?: Action }) {
+  return (
+    <section className="bs-section">
+      <div className="bs-cadre bs-duo bs-vitrine">
+        <div>
+          <h2 className="bs-h2">{titre}</h2>
+          <p className="bs-chapo">{texte}</p>
+          {action ? <div className="bs-actions"><Button href={action.href}>{action.label}</Button></div> : null}
+        </div>
+        <Image className="bs-image" src={image} alt={alt} width={1280} height={720} sizes="(min-width: 64rem) 34rem, 100vw" />
+      </div>
+    </section>
+  );
+}
+
+/** 4 ter. Capture : une vraie image, en grand. À mettre dans une Section. */
+export function Capture({ image, alt, legende }: { image: string; alt: string; legende?: string }) {
+  return (
+    <figure className="bs-capture">
+      <Image className="bs-image" src={image} alt={alt} width={1280} height={720} sizes="(min-width: 72rem) 69rem, 100vw" />
+      {legende ? <figcaption>{legende}</figcaption> : null}
+    </figure>
   );
 }
 
