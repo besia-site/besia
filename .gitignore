@@ -36,6 +36,9 @@ yarn-error.log*
 # vercel
 .vercel
 
+# projet Godot local (le jeu web exporté vit dans public/jeu-alien/)
+/AlienDevoreur/
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
