@@ -207,7 +207,7 @@ export function ChatPanel({ variant = "widget", onClose }: Props) {
             <div
               className={
                 message.role === "user"
-                  ? "max-w-[85%] rounded-2xl rounded-br-sm bg-accent px-3.5 py-2 text-sm text-white"
+                  ? "max-w-[85%] rounded-2xl rounded-br-sm bg-accent px-3.5 py-2 text-sm text-background"
                   : "max-w-[85%] rounded-2xl rounded-bl-sm border border-border bg-surface-raised px-3.5 py-2 text-sm text-foreground"
               }
             >

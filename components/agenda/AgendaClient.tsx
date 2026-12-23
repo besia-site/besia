@@ -178,7 +178,7 @@ export function AgendaClient() {
               className={
                 "rounded-button px-4 py-1.5 text-sm font-medium capitalize transition-colors cursor-pointer " +
                 (view === mode
-                  ? "bg-accent text-white"
+                  ? "bg-accent text-background"
                   : "text-muted hover:text-foreground")
               }
             >
@@ -274,7 +274,7 @@ export function AgendaClient() {
                   <span
                     className={
                       "inline-flex h-6 w-6 items-center justify-center rounded-full text-xs font-medium " +
-                      (isToday ? "bg-accent text-white" : "text-muted")
+                      (isToday ? "bg-accent text-background" : "text-muted")
                     }
                   >
                     {cell.getDate()}

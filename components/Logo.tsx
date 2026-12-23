@@ -92,6 +92,18 @@ export function Logo({ className }: LogoProps) {
   );
 }
 
+/** Symbole seul, avec ses dessins (ouverture d'une page générale). */
+export function LogoSymbole({ className }: LogoProps) {
+  return (
+    <svg viewBox="0 0 96 90" aria-hidden="true" className={className}>
+      <SitePiece />
+      <BotPiece />
+      <AssetPiece />
+      <GamePiece />
+    </svg>
+  );
+}
+
 /** Symbole en très petite taille : les quatre blocs, sans les dessins. */
 export function LogoMini({ className }: LogoProps) {
   return (

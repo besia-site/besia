@@ -1,18 +1,16 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/Badge";
-import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import {
   ArrowRightIcon,
   CartIcon,
-  ChatIcon,
-  GamepadIcon,
   PenIcon,
   PlugIcon,
   TrophyIcon,
 } from "@/components/icons";
-import { AgendaPiece, LogoMini, LogoPiece } from "@/components/Logo";
+import { Appel, Ouverture } from "@/components/ds";
+import { AgendaPiece, LogoPiece } from "@/components/Logo";
 
 type Demo = {
   href: string;
@@ -82,46 +80,15 @@ const skills = [
 export default function HomePage() {
   return (
     <>
-      {/* ===== Hero ===== */}
-      <section className="relative overflow-hidden">
-        {/* Halo décoratif */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-40 left-1/2 h-96 w-[42rem] -translate-x-1/2 rounded-full bg-accent/20 blur-3xl"
-        />
-        <div className="relative mx-auto max-w-6xl px-4 pb-20 pt-20 sm:px-6 sm:pt-28">
-          <div className="max-w-3xl">
-            <div className="animate-rise">
-              <Badge variant="accent">
-                <LogoMini className="mr-0.5 h-3 w-auto" />
-                Site de démonstration
-              </Badge>
-            </div>
-            <h1 className="animate-rise delay-1 mt-6 font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Ce que l&apos;IA + un développeur peuvent construire{" "}
-              <span className="text-accent-hover">ensemble</span>
-            </h1>
-            <p className="animate-rise delay-2 mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              Un site vitrine complet : agenda synchronisé, chatbot IA, boutique d&apos;assets 3D
-              et mini-jeu jouable. Chaque page est une démonstration live — explorez, testez,
-              comparez.
-            </p>
-            <div className="animate-rise delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/catalogue" size="lg">
-                Voir le catalogue
-                <ArrowRightIcon className="h-4 w-4" />
-              </Button>
-              <Button href="/chatbot" variant="secondary" size="lg">
-                <ChatIcon className="h-4 w-4" />
-                Tester le chatbot
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Ouverture
+        titre="Ce que l'IA + un développeur peuvent construire ensemble"
+        chapo="Un site vitrine complet : agenda synchronisé, chatbot IA, boutique d'assets 3D et mini-jeu jouable. Chaque page est une démonstration live : explorez, testez, comparez."
+        action={{ href: "/catalogue", label: "Voir le catalogue" }}
+        action2={{ href: "/chatbot", label: "Tester le chatbot" }}
+      />
 
       {/* ===== Les 5 démos ===== */}
-      <section aria-labelledby="title-demos" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <section aria-labelledby="title-demos" className="mx-auto max-w-6xl border-t border-border px-4 py-16 sm:px-6">
         <h2 id="title-demos" className="font-display text-2xl font-bold sm:text-3xl">
           Les 5 démos
         </h2>
@@ -182,33 +149,12 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ===== CTA final ===== */}
-      <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-        <Card className="relative overflow-hidden px-6 py-12 text-center sm:px-12">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-32 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl"
-          />
-          <div className="relative">
-            <h2 className="font-display text-2xl font-bold sm:text-3xl">
-              Envie d&apos;un site qui ressemble à ça — pour votre projet ?
-            </h2>
-            <p className="mx-auto mt-3 max-w-xl text-muted">
-              Sites vitrines, outils internes, assistants IA, boutiques : le même niveau de soin,
-              adapté à votre besoin.
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-              <Button href="/chatbot" size="lg">
-                Discuter avec l&apos;assistant
-              </Button>
-              <Button href="/jeu" variant="secondary" size="lg">
-                <GamepadIcon className="h-4 w-4" />
-                Jouer à la démo
-              </Button>
-            </div>
-          </div>
-        </Card>
-      </section>
+      <Appel
+        offre="sites"
+        titre="Envie d'un site qui ressemble à ça, pour votre projet ?"
+        texte="Sites vitrines, outils internes, assistants IA, boutiques : le même niveau de soin, adapté à votre besoin."
+        action={{ href: "/chatbot", label: "Discuter avec l'assistant" }}
+      />
     </>
   );
 }

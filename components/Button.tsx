@@ -1,28 +1,25 @@
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+type Variant = "primary" | "secondary" | "ghost" | "danger" | "sombre";
 type Size = "sm" | "md" | "lg";
 
+/* Styles : app/besia.css (design system). */
 const variantClasses: Record<Variant, string> = {
-  primary:
-    "bg-accent text-white hover:bg-accent-hover shadow-[0_0_24px_rgba(124,108,255,0.25)]",
-  secondary:
-    "bg-surface-raised text-foreground border border-border hover:border-accent hover:text-accent-hover",
-  ghost: "text-muted hover:text-foreground hover:bg-surface-raised",
-  danger: "bg-danger/15 text-danger border border-danger/40 hover:bg-danger/25",
+  primary: "bs-bouton-principal",
+  secondary: "bs-bouton-second",
+  ghost: "bs-bouton-discret",
+  danger: "bs-bouton-danger",
+  sombre: "bs-bouton-sombre",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "h-9 px-3.5 text-sm gap-1.5",
-  md: "h-11 px-5 text-sm gap-2",
-  lg: "h-12 px-6 text-base gap-2",
+  sm: "bs-bouton-petit",
+  md: "",
+  lg: "bs-bouton-grand",
 };
 
-const baseClasses =
-  "inline-flex items-center justify-center rounded-button font-medium transition-colors " +
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
-  "disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
+const baseClasses = "bs-bouton";
 
 type CommonProps = {
   variant?: Variant;

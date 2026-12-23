@@ -419,7 +419,7 @@ export function DodgeGame() {
           <button
             type="button"
             onClick={startGame}
-            className="rounded-full bg-accent px-8 py-3 font-display text-lg font-semibold text-white shadow-[0_0_24px_rgba(124,92,255,0.55)] transition-transform hover:scale-105 cursor-pointer"
+            className="rounded-full bg-accent px-8 py-3 font-display text-lg font-semibold text-background transition-transform hover:scale-105 cursor-pointer"
           >
             Jouer
           </button>
@@ -451,7 +451,7 @@ export function DodgeGame() {
           <button
             type="button"
             onClick={startGame}
-            className="rounded-full bg-accent px-8 py-3 font-display text-lg font-semibold text-white shadow-[0_0_24px_rgba(124,92,255,0.55)] transition-transform hover:scale-105 cursor-pointer"
+            className="rounded-full bg-accent px-8 py-3 font-display text-lg font-semibold text-background transition-transform hover:scale-105 cursor-pointer"
           >
             Rejouer
           </button>

@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Blocs du design system : copie de design-system/besia.css, ne pas modifier ici */
+@import "./besia.css" layer(components);
 
 /*
  * Design system — variables CSS générées depuis lib/design-tokens.ts.
@@ -33,6 +35,7 @@
   /* Rayons */
   --radius-card: 0.875rem;
   --radius-button: 0.625rem;
+  --radius-piece: 3rem;
 
   /* Ombres */
   --shadow-card: 0 8px 30px rgba(3, 7, 18, 0.45);
