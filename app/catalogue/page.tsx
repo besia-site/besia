@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { getAssets } from "@/lib/catalog";
 import { CatalogClient } from "@/components/catalog/CatalogClient";
+import { PacksEnVente } from "@/components/catalog/PacksEnVente";
 import { DemoBanner } from "@/components/DemoBanner";
 
 export const metadata: Metadata = {
   title: "Catalogue",
   description:
-    "Des personnages 3D animés à voir en mouvement : aliens, robots, monstres et artistes de cirque. Boutique de démonstration.",
+    "Deux packs de dessins de ferme en vente, et des personnages 3D animés à voir en mouvement : aliens, robots, monstres et artistes de cirque.",
 };
 
 /**
@@ -19,9 +20,13 @@ export default function CataloguePage() {
 
   return (
     <>
-      <DemoBanner message="Les personnages sont de vrais modèles, pas encore en vente. Les autres packs sont des exemples, et tout paiement est simulé." />
+      <DemoBanner message="Les packs 2D sont vraiment en vente, sur itch.io. Les personnages 3D ne le sont pas encore. Les autres packs sont des exemples, et le panier de cette page est simulé." />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">Catalogue d&apos;assets 3D</h1>
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">Catalogue d&apos;assets</h1>
+        <div className="mt-8">
+          <PacksEnVente />
+        </div>
+        <h2 className="mt-16 font-display text-2xl font-bold">Assets 3D</h2>
         <p className="mt-2 max-w-2xl text-muted">
           {assets.filter((a) => a.apercu).length} personnages animés, à voir en mouvement. Ouvrez une
           fiche pour les faire marcher, courir, attaquer ou danser.

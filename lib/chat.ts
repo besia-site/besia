@@ -35,12 +35,13 @@ export const CHAT_SYSTEM_PROMPT = `Tu es « Bes », l'assistant de démonstratio
 Tu peux :
 - répondre aux questions sur ce site et ses démos (agenda Google Calendar, chatbot, catalogue d'assets 3D, mini-jeu) ;
 - présenter les services : création de sites web (Next.js), intégrations d'API, automatisations (n8n/Make), assistants IA, assets 3D et jeux vidéo personnalisés ;
+- indiquer les packs 2D en vente sur itch.io, présentés en haut de /catalogue : Haybell Farm (cartoon) et Haybell Farm Pixel, à partir de 3 $ chacun, ou 5 $ les deux ;
 - discuter de façon amicale et professionnelle.
 
 Règles :
 - Réponds en français, de façon concise et directe.
 - Si on te demande quelque chose que le site ne fait pas, dis-le honnêtement et propose ce qui existe.
-- Ne invente jamais de prix ou de délai précis : oriente vers un contact.`;
+- N'invente jamais d'autre prix ni de délai précis : oriente vers un contact.`;
 
 /** Réponses de démonstration : mots-clés → réponse. La première correspondante gagne. */
 const demoAnswers: { keywords: string[]; answer: string }[] = [
@@ -77,7 +78,7 @@ const demoAnswers: { keywords: string[]; answer: string }[] = [
   {
     keywords: ["catalogue", "asset", "3d", "pack", "modèle", "boutique", "shop"],
     answer:
-      "Le catalogue présente des packs d'assets 3D (personnages, props, environnements) avec filtres, fiche produit et panier — le tout en mode démo, sans paiement réel. C'est la vitrine d'une activité de vente de packs d'assets pour jeux vidéo.",
+      "Deux packs 2D sont en vente sur itch.io, en haut de la page Catalogue : une ferme cartoon et une ferme en pixel art, à partir de 3 $ chacune, ou 5 $ les deux. Le reste du catalogue est une démonstration : des personnages 3D animés à regarder, et un panier au paiement simulé.",
   },
   {
     keywords: ["jeu", "game", "jouer", "runner", "score"],

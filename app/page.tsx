@@ -9,7 +9,7 @@ import {
   PlugIcon,
   TrophyIcon,
 } from "@/components/icons";
-import { Appel, Ouverture } from "@/components/ds";
+import { Appel, Ouverture, Vitrine } from "@/components/ds";
 import { AgendaPiece, LogoPiece } from "@/components/Logo";
 
 type Demo = {
@@ -42,8 +42,8 @@ const demos: Demo[] = [
   },
   {
     href: "/catalogue",
-    label: "Catalogue d'assets 3D",
-    description: "Boutique complète : filtres, tri, fiches produit, panier persistant et checkout simulé.",
+    label: "Catalogue d'assets",
+    description: "Packs 2D en vente, personnages 3D animés et boutique de démonstration : filtres, tri, fiches produit, panier persistant et checkout simulé.",
     icon: <LogoPiece name="assets" className="h-11 w-auto" />,
   },
   {
@@ -85,6 +85,14 @@ export default function HomePage() {
         chapo="Un site vitrine complet : agenda synchronisé, chatbot IA, boutique d'assets 3D et mini-jeu jouable. Chaque page est une démonstration live : explorez, testez, comparez."
         action={{ href: "/catalogue", label: "Voir le catalogue" }}
         action2={{ href: "/chatbot", label: "Tester le chatbot" }}
+      />
+
+      <Vitrine
+        titre="Nos premiers packs sont en vente"
+        texte="Deux fermes complètes pour vos jeux, en style cartoon ou en pixel art. À partir de 3 $, avec un échantillon gratuit."
+        image="/images/pack-ferme-scene.jpg"
+        alt="Une ferme dessinée en style cartoon, composée avec les images du pack Haybell Farm."
+        action={{ href: "/catalogue#packs", label: "Voir les packs" }}
       />
 
       {/* ===== Les 5 démos ===== */}
