@@ -7,7 +7,7 @@ import { DemoBanner } from "@/components/DemoBanner";
 export const metadata: Metadata = {
   title: "Assets 2D et personnages 3D pour jeux vidéo",
   description:
-    "Deux packs de dessins de ferme en vente, et des personnages 3D animés à voir en mouvement : aliens, robots, monstres et artistes de cirque.",
+    "Packs en vente pour vos jeux : personnages de cirque en 3D et dessins de ferme. Et 30 personnages animés à voir en mouvement.",
   alternates: { canonical: "/catalogue" },
 };
 
@@ -21,7 +21,7 @@ export default function CataloguePage() {
 
   return (
     <>
-      <DemoBanner message="Les packs 2D sont vraiment en vente, sur itch.io. Les personnages 3D ne le sont pas encore. Les autres packs sont des exemples, et le panier de cette page est simulé." />
+      <DemoBanner message="Les trois packs du haut sont vraiment en vente, sur itch.io. Les personnages 3D présentés dessous ne le sont pas encore. Les autres packs sont des exemples, et le panier de cette page est simulé." />
       <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
         <h1 className="font-display text-3xl font-bold sm:text-4xl">Catalogue d&apos;assets</h1>
         <div className="mt-8">

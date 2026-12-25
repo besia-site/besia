@@ -4,6 +4,14 @@ import { Button } from "@/components/Button";
 /** Packs réellement vendus, sur itch.io. Prix en dollars : ceux de la boutique. */
 const PACKS = [
   {
+    nom: "Wobbletop Circus, personnages 3D",
+    texte: "Six personnages de cirque en 3D, prêts à placer dans vos jeux, avec 87 animations chacun. Fichiers GLB, FBX et Blender.",
+    image: "/images/pack-cirque.webp",
+    alt: "Couverture du pack Wobbletop Circus : six personnages de cirque en 3D sur une piste.",
+    prix: "À partir de 5 $",
+    href: "https://sebulbaz.itch.io/wobbletop-circus",
+  },
+  {
     nom: "Haybell Farm, ferme cartoon",
     texte: "178 images de ferme sur fond transparent : animaux, bâtiments, cultures, clôtures et tracteurs, en 3 tailles.",
     image: "/images/pack-ferme-cartoon.webp",
@@ -26,15 +34,15 @@ const externe = { target: "_blank", rel: "noopener" } as const;
 export function PacksEnVente() {
   return (
     <section id="packs" aria-labelledby="titre-packs" className="scroll-mt-24">
-      <h2 id="titre-packs" className="font-display text-2xl font-bold">Packs 2D en vente</h2>
+      <h2 id="titre-packs" className="font-display text-2xl font-bold">Packs en vente</h2>
       <p className="mt-2 max-w-2xl text-muted">
-        Des dessins prêts à placer dans vos jeux, y compris commerciaux. Vente et téléchargement sur
+        Des personnages 3D et des dessins à utiliser dans vos jeux, y compris commerciaux. Vente et téléchargement sur
         itch.io, avec un échantillon gratuit pour chaque pack.
       </p>
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+      <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {PACKS.map((pack) => (
           <li key={pack.href} className="flex flex-col overflow-hidden rounded-card border border-border bg-surface">
-            <Image src={pack.image} alt={pack.alt} width={630} height={500} sizes="(min-width: 40rem) 35rem, 100vw" className="h-auto w-full" />
+            <Image src={pack.image} alt={pack.alt} width={630} height={500} sizes="(min-width: 64rem) 23rem, (min-width: 40rem) 35rem, 100vw" className="h-auto w-full" />
             <div className="flex flex-1 flex-col gap-2 p-5">
               <h3 className="font-display text-lg font-semibold">{pack.nom}</h3>
               <p className="text-sm leading-relaxed text-muted">{pack.texte}</p>
@@ -53,7 +61,7 @@ export function PacksEnVente() {
         </div>
         <Button href={LOT} variant="secondary" {...externe}>Voir le lot sur itch.io</Button>
       </div>
-      <p className="bs-note">Images créées avec une IA générative, puis triées et corrigées. Prix en dollars.</p>
+      <p className="bs-note">Images et modèles 3D créés avec une IA générative, puis triés et corrigés. Prix en dollars.</p>
     </section>
   );
 }

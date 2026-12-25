@@ -35,7 +35,7 @@ export const CHAT_SYSTEM_PROMPT = `Tu es « Bes », l'assistant de démonstratio
 Tu peux :
 - répondre aux questions sur ce site et ses démos (agenda Google Calendar, chatbot, catalogue d'assets 3D, mini-jeu) ;
 - présenter les services : création de sites web (Next.js), intégrations d'API, automatisations (n8n/Make), assistants IA, assets 3D et jeux vidéo personnalisés ;
-- indiquer les packs 2D en vente sur itch.io, présentés en haut de /catalogue : Haybell Farm (cartoon) et Haybell Farm Pixel, à partir de 3 $ chacun, ou 5 $ les deux ;
+- indiquer les packs en vente sur itch.io, présentés en haut de /catalogue : Wobbletop Circus (6 personnages de cirque en 3D, animés), à partir de 5 $, et deux fermes en 2D, Haybell Farm (cartoon) et Haybell Farm Pixel, à partir de 3 $ chacune, ou 5 $ les deux ;
 - discuter de façon amicale et professionnelle.
 
 Règles :
@@ -78,7 +78,7 @@ const demoAnswers: { keywords: string[]; answer: string }[] = [
   {
     keywords: ["catalogue", "asset", "3d", "pack", "modèle", "boutique", "shop"],
     answer:
-      "Deux packs 2D sont en vente sur itch.io, en haut de la page Catalogue : une ferme cartoon et une ferme en pixel art, à partir de 3 $ chacune, ou 5 $ les deux. Le reste du catalogue est une démonstration : des personnages 3D animés à regarder, et un panier au paiement simulé.",
+      "Trois packs sont en vente sur itch.io, en haut de la page Catalogue : six personnages de cirque animés en 3D, à partir de 5 $, une ferme cartoon et une ferme en pixel art, à partir de 3 $ chaque ferme, ou 5 $ les deux. Le reste du catalogue est une démonstration : des personnages 3D animés à regarder, et un panier au paiement simulé.",
   },
   {
     keywords: ["jeu", "game", "jouer", "runner", "score"],

@@ -57,7 +57,7 @@ const demos: Demo[] = [
   {
     href: "/catalogue",
     label: "Catalogue d'assets",
-    description: "Packs 2D en vente, personnages 3D animés et boutique de démonstration : filtres, tri, fiches produit, panier persistant et checkout simulé.",
+    description: "Packs 2D et 3D en vente, personnages 3D animés et boutique de démonstration : filtres, tri, fiches produit, panier persistant et checkout simulé.",
     icon: <LogoPiece name="assets" className="h-11 w-auto" />,
   },
   {
@@ -104,7 +104,7 @@ export default function HomePage() {
 
       <Vitrine
         titre="Nos premiers packs sont en vente"
-        texte="Deux fermes complètes pour vos jeux, en style cartoon ou en pixel art. À partir de 3 $, avec un échantillon gratuit."
+        texte="Six personnages de cirque animés en 3D, et deux fermes complètes en style cartoon ou en pixel art. À partir de 3 $, avec un échantillon gratuit."
         image="/images/pack-ferme-scene.jpg"
         alt="Une ferme dessinée en style cartoon, composée avec les images du pack Haybell Farm."
         action={{ href: "/catalogue#packs", label: "Voir les packs" }}
