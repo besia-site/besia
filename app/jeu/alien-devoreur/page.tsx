@@ -1,15 +1,33 @@
 import type { Metadata } from "next";
+import { JsonLd } from "@/components/JsonLd";
 import { Appel, Capture, Duo, Ouverture, Questions, Section, Tableau, Vitrine } from "@/components/ds";
+import { SITE, filAriane } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Alien Dévoreur, jeu 3D dans le navigateur",
   description:
     "Un petit alien qui dévore des monstres pour grandir. Sept formes, sept mondes, des boss. Gratuit, sans installation.",
+  alternates: { canonical: "/jeu/alien-devoreur" },
+};
+
+const donnees = {
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  name: "Alien Dévoreur",
+  url: `${SITE}/jeu/alien-devoreur`,
+  description: metadata.description,
+  image: `${SITE}/images/alien-menu.jpg`,
+  inLanguage: "fr",
+  gamePlatform: "Navigateur web",
+  playMode: "https://schema.org/SinglePlayer",
+  isAccessibleForFree: true,
 };
 
 export default function Page() {
   return (
     <>
+      <JsonLd donnees={donnees} />
+      <JsonLd donnees={filAriane([["Jeux", "/jeu"], ["Alien Dévoreur", "/jeu/alien-devoreur"]])} />
       <Ouverture
         offre="jeux"
         titre="Un petit alien qui dévore des monstres pour grandir"

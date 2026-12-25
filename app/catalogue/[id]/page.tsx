@@ -13,6 +13,8 @@ import { Button } from "@/components/Button";
 import { AssetPreview } from "@/components/catalog/AssetCard";
 import { AddToCartButton } from "@/components/catalog/AddToCartButton";
 import { LecteurActions } from "@/components/catalog/AssetMedia";
+import { JsonLd } from "@/components/JsonLd";
+import { filAriane } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ id: string }> };
 
@@ -25,9 +27,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { id } = await params;
   const asset = getAssetById(id);
   if (!asset) return { title: "Asset introuvable" };
+  const canonical = `/catalogue/${asset.id}`;
+  // Pack fictif : visible sur le site, mais hors des moteurs de recherche.
+  if (!asset.apercu) {
+    return { title: asset.name, description: asset.description, alternates: { canonical }, robots: { index: false } };
+  }
   return {
-    title: asset.name,
-    description: asset.description,
+    title: `${asset.name}, personnage 3D animé`,
+    description: `${asset.description} Personnage 3D avec ${asset.apercu.animations} animations.`,
+    alternates: { canonical },
   };
 }
 
@@ -41,6 +49,9 @@ export default async function AssetPage({ params }: PageProps) {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      {asset.apercu ? (
+        <JsonLd donnees={filAriane([["Catalogue", "/catalogue"], [asset.name, `/catalogue/${asset.id}`]])} />
+      ) : null}
       <Link
         href="/catalogue"
         className="text-sm text-muted transition-colors hover:text-accent-hover"

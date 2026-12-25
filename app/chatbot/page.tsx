@@ -4,9 +4,10 @@ import { Badge } from "@/components/Badge";
 import { DemoBanner } from "@/components/DemoBanner";
 
 export const metadata: Metadata = {
-  title: "Chatbot",
+  title: "Tester un assistant IA pour site web",
   description:
-    "Assistant conversationnel de démonstration : streaming de réponses, historique partagé avec le widget flottant, mode démo sans clé API.",
+    "Discutez avec Bes, l'assistante du site, sans inscription. Une démonstration de chatbot pour site web, avec des réponses écrites à l'avance.",
+  alternates: { canonical: "/chatbot" },
 };
 
 /**

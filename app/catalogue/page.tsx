@@ -5,9 +5,10 @@ import { PacksEnVente } from "@/components/catalog/PacksEnVente";
 import { DemoBanner } from "@/components/DemoBanner";
 
 export const metadata: Metadata = {
-  title: "Catalogue",
+  title: "Assets 2D et personnages 3D pour jeux vidéo",
   description:
     "Deux packs de dessins de ferme en vente, et des personnages 3D animés à voir en mouvement : aliens, robots, monstres et artistes de cirque.",
+  alternates: { canonical: "/catalogue" },
 };
 
 /**

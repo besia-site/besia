@@ -20,11 +20,11 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.besia.fr"),
   title: {
-    default: "BesIA — Ce que l'IA et un développeur peuvent construire",
+    default: "BesIA : sites web, assistants IA, jeux et assets",
     template: "%s · BesIA",
   },
   description:
-    "Site de démonstration : sites web, intégrations d'API, chatbot IA, catalogue d'assets 3D et mini-jeu — conçus avec l'assistant orchestré Hermes.",
+    "Sites web, assistants IA, jeux, assets 2D et 3D : BesIA montre, démonstrations à l'appui, ce qu'un développeur et une IA construisent ensemble.",
 };
 
 export default function RootLayout({

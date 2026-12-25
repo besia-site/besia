@@ -3,9 +3,10 @@ import { DodgeGame } from "@/components/game/DodgeGame";
 import { Note, Ouverture, Section, Vitrine } from "@/components/ds";
 
 export const metadata: Metadata = {
-  title: "Jeux",
+  title: "Jeux gratuits dans le navigateur",
   description:
-    "Deux jeux à essayer dans le navigateur : Alien Dévoreur, un jeu 3D, et Bes Dodge, un petit jeu d'esquive.",
+    "Deux jeux à essayer dans le navigateur, sans rien installer : Alien Dévoreur, un jeu 3D, et Bes Dodge, un petit jeu d'esquive.",
+  alternates: { canonical: "/jeu" },
 };
 
 /** Présente les jeux sans en lancer aucun : Alien Dévoreur a sa page, Bes Dodge attend un clic. */

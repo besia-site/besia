@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Badge } from "@/components/Badge";
@@ -11,6 +12,19 @@ import {
 } from "@/components/icons";
 import { Appel, Ouverture, Vitrine } from "@/components/ds";
 import { AgendaPiece, LogoPiece } from "@/components/Logo";
+import { JsonLd } from "@/components/JsonLd";
+import { SITE } from "@/lib/seo";
+
+/** Titre et description : ceux par défaut, dans app/layout.tsx. */
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+const donnees = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", "@id": `${SITE}/#site`, name: "BesIA", url: `${SITE}/`, inLanguage: "fr", publisher: { "@id": `${SITE}/#organisation` } },
+    { "@type": "Organization", "@id": `${SITE}/#organisation`, name: "BesIA", url: `${SITE}/`, logo: `${SITE}/apple-icon.png` },
+  ],
+};
 
 type Demo = {
   href: string;
@@ -80,6 +94,7 @@ const skills = [
 export default function HomePage() {
   return (
     <>
+      <JsonLd donnees={donnees} />
       <Ouverture
         titre="Ce que l'IA + un développeur peuvent construire ensemble"
         chapo="Un site vitrine complet : agenda synchronisé, chatbot IA, boutique d'assets 3D et mini-jeu jouable. Chaque page est une démonstration live : explorez, testez, comparez."

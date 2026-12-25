@@ -3,9 +3,10 @@ import { AgendaClient } from "@/components/agenda/AgendaClient";
 import { DemoBanner } from "@/components/DemoBanner";
 
 export const metadata: Metadata = {
-  title: "Agenda",
+  title: "Agenda web synchronisé avec Google Agenda",
   description:
-    "Vue mois et liste des événements, avec synchronisation Google Calendar — ou jeu de données de démonstration sans configuration.",
+    "Démonstration d'un agenda web en vue mois ou liste, synchronisé avec Google Agenda. Des événements fictifs s'affichent sans configuration.",
+  alternates: { canonical: "/agenda" },
 };
 
 /** Route dynamique : searchParams (message post-OAuth) lu à la requête. */
